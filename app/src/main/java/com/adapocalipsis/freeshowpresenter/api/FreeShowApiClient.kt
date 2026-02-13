@@ -33,6 +33,10 @@ class FreeShowApiClient(private val serverIp: String) {
         fireAndForget("""{"action": "previous_slide"}""")
     }
 
+    fun clearDrawing() {
+        fireAndForget("""{"action": "clear_drawing"}""")
+    }
+
     fun testConnection(callback: (Boolean) -> Unit) {
         post("""{"action": "get_output"}""", callback)
     }
