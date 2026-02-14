@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Draw
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.FullscreenExit
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
@@ -212,6 +213,14 @@ fun MainScreen(
                 ) {
                     Icon(Icons.Default.Delete, contentDescription = "Borrar dibujo")
                 }
+            }
+            IconButton(
+                onClick = { webViewRef?.reload() },
+                colors = IconButtonDefaults.iconButtonColors(
+                    contentColor = MaterialTheme.colorScheme.primary
+                )
+            ) {
+                Icon(Icons.Default.Refresh, contentDescription = "Refrescar")
             }
             IconButton(
                 onClick = { isFullscreen = !isFullscreen },
